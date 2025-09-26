@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Central de Dúvidas - Sua Empresa</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    .hidden { display: none; }
+  </style>
+</head>
+<body class="bg-gray-100 text-gray-800">
+
+  <!-- Cabeçalho -->
+  <header class="bg-blue-700 text-white p-4 text-center">
+    <h1 class="text-2xl font-bold">Central de Dúvidas</h1>
+    <p class="mt-2">Digite sua pergunta e encontre respostas</p>
+  </header>
+
+  <!-- Busca -->
+  <section class="max-w-2xl mx-auto py-6 px-4 text-center">
+    <input id="searchBox" type="text" placeholder="Ex: fornecedor duplicado..." 
+           class="w-full p-3 rounded-lg border border-gray-300"
+           onkeyup="searchFAQ()">
+  </section>
+
+  <!-- Lista de perguntas -->
+  <section class="max-w-4xl mx-auto py-6 px-4">
+    <h2 class="text-xl font-bold mb-4">Perguntas Frequentes</h2>
+    <div id="faqList" class="space-y-4">
+
+      <div class="faq bg-white p-4 rounded-lg shadow">
+        <h3 class="font-semibold">Como cadastrar um fornecedor no Ariba?</h3>
+        <p class="text-gray-600">Acesse o portal Ariba > Menu Fornecedores > Novo Cadastro. 
+        Preencha os campos obrigatórios e clique em Enviar.</p>
+      </div>
+
+      <div class="faq bg-white p-4 rounded-lg shadow">
+        <h3 class="font-semibold">O que fazer em caso de fornecedor duplicado?</h3>
+        <p class="text-gray-600">Verifique no SAP S/4 se o fornecedor já existe. 
+        Caso sim, solicite a exclusão ou fusão no Ariba via time de cadastro.</p>
+      </div>
+
+      <div class="faq bg-white p-4 rounded-lg shadow">
+        <h3 class="font-semibold">Como solicitar reembolso no Financeiro?</h3>
+        <p class="text-gray-600">Envie sua solicitação pelo sistema interno de despesas 
+        anexando nota fiscal e comprovantes.</p>
+      </div>
+
+      <div class="faq bg-white p-4 rounded-lg shadow">
+        <h3 class="font-semibold">Como abrir chamado no RH?</h3>
+        <p class="text-gray-600">Acesse o portal interno > RH Online > Abrir chamado. 
+        Escolha a categoria e descreva sua solicitação.</p>
+      </div>
+
+      <div class="faq bg-white p-4 rounded-lg shadow">
+        <h3 class="font-semibold">Esqueci minha senha do SAP, e agora?</h3>
+        <p class="text-gray-600">Clique em “Esqueci minha senha” na tela de login ou 
+        contate o suporte de TI pelo ramal 1234.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Rodapé -->
+  <footer class="bg-gray-800 text-white text-center py-4">
+    <p>&copy; 2025 Sua Empresa - Central de Dúvidas</p>
+  </footer>
+
+  <!-- Script da busca -->
+  <script>
+    function searchFAQ() {
+      const input = document.getElementById("searchBox").value.toLowerCase();
+      const faqs = document.getElementsByClassName("faq");
+
+      for (let i = 0; i < faqs.length; i++) {
+        const question = faqs[i].getElementsByTagName("h3")[0].innerText.toLowerCase();
+        const answer = faqs[i].getElementsByTagName("p")[0].innerText.toLowerCase();
+
+        if (question.includes(input) || answer.includes(input)) {
+          faqs[i].classList.remove("hidden");
+        } else {
+          faqs[i].classList.add("hidden");
+        }
+      }
+    }
+  </script>
+
+</body>
+</html>
